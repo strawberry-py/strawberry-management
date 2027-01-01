@@ -1164,7 +1164,7 @@ class Verify(commands.Cog):
         if not await self._check_managed_roles(itx, managed_roles):
             return
 
-        await itx.response.send_message(_(itx, "Reverification starting..."))
+        await itx.channel.send(_(itx, "Reverification starting..."))
 
         verify_members: List[VerifyMember] = VerifyMember.get(
             guild_id=itx.guild.id, status=VerifyStatus.VERIFIED
@@ -1193,7 +1193,7 @@ class Verify(commands.Cog):
             if not mapping or not mapping.rule:
                 stripped_count += 1
                 if preview:
-                    await itx.followup.send(
+                    await itx.channel.send(
                         _(
                             itx,
                             "[Preview] Member {member} stripped - no mapping found or verification blocked!",
@@ -1228,7 +1228,7 @@ class Verify(commands.Cog):
                 remove_roles = [itx.guild.get_role(role) for role in remove_roles]
                 await dc_member.remove_roles(*remove_roles, reason="reverify")
 
-        await itx.followup.send(
+        await itx.channel.send(
             _(
                 itx,
                 "Updated {updated} and stripped {stripped} out of {total} verify members.",
@@ -1284,7 +1284,7 @@ class Verify(commands.Cog):
             if add_roles
             else "-"
         )
-        await itx.followup.send(
+        await itx.channel.send(
             _(
                 itx,
                 "[Preview] Removed roles {removed_roles} and added roles {added_roles} for {member}.",
